@@ -1,0 +1,18 @@
+flowchart TD
+  A[PDF / PPTX file] --> B{file type}
+  B -- PDF --> C[PyMuPDF: text spans + font sizes]
+  B -- PPTX --> D[python-pptx: shapes, slide title]
+  C --> E[heading = short line with size >= body+1.5pt or bold -> section]
+  C --> F[find_tables on pages with vector drawings -> markdown + nearby caption]
+  C --> G[embedded images: drop < 150 px and logos repeated on >= 3 pages -> RapidOCR, conf >= 0.5]
+  D --> E
+  D --> F2[table shapes -> markdown]
+  D --> G
+  E --> H[chunk_structural: <=400 tokens per section]
+  E --> I[chunk_fixed: 512-token windows, 64 overlap]
+  F --> J[table chunk, split if too long]
+  F2 --> J
+  G --> K[image chunk: OCR text + caption, PNG to data/assets]
+  H & I & J & K --> L[record: doc metadata from inventory + topic tag + token_count + bbox]
+  L --> M[(chunks.jsonl / chunks_fixed.jsonl)]
+  L --> N[(preprocessing_record.json: per-doc counts, OCR, errors, seconds)]

@@ -1,0 +1,19 @@
+flowchart TD
+  Q[query + session_id] --> S{DoS slot free?}
+  S -- no --> R0[refuse: busy]
+  S -- yes --> G1[guard_in: length/empty/rate -> injection -> PII]
+  G1 -- fail --> R1[refuse with reason]
+  G1 -- ok --> MW[memory.rewrite: follow-up -> standalone query]
+  MW --> G2[scope check on standalone query]
+  G2 -- fail --> R2[refuse: out_of_scope]
+  G2 -- ok --> C{answer cache hit?}
+  C -- yes --> OUT[cached answer + citations]
+  C -- no --> RT[route topic/doc_type/modality -> pre-filter]
+  RT --> HY[dense top-20 + BM25 top-20 -> RRF -> top-k=5]
+  HY --> MF[modality guarantee: table/figure intent keeps >=1 chunk of that modality]
+  MF --> PR[render prompt: rules + history + context passages]
+  PR --> L[LLM chat, temp 0]
+  L --> GO[guard_out: citations must match retrieved doc_id+page]
+  GO -- fail --> R3[refusal / not covered]
+  GO -- ok --> W[memory.add + cache.put]
+  W --> A[answer + citations + timings + tokens]

@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Offline["Offline (build once)"]
+    INV[corpus/inventory.csv<br/>150 URLs + sha256] --> FETCH[corpus/fetch_corpus.py<br/>download + verify]
+    FETCH --> RAW[(corpus/raw<br/>PDF / PPTX)]
+    RAW --> ING[src/ingest/pipeline.py<br/>extract + OCR + chunk]
+    ING --> CH[(data/chunks.jsonl<br/>structural)]
+    ING --> CHF[(data/chunks_fixed.jsonl<br/>fixed 512/64)]
+    ING --> AS[(data/assets<br/>image PNGs)]
+    CH --> BI[eval/build_index.py<br/>bge embeddings]
+    BI --> VS[(Chroma HNSW cosine<br/>data/index/&lt;config&gt;)]
+  end
+  subgraph Online["Online (per query)"]
+    U[User / notebook] --> ENG[rag.engine.Engine.answer]
+    ENG --> GIN[guardrails: DoS, injection,<br/>PII, out-of-scope]
+    ENG --> MEM[rag.memory<br/>ConversationMemory + AnswerCache]
+    ENG --> RET[rag.retriever.Retriever<br/>ontology route + hybrid RRF]
+    RET --> VS
+    RET --> BM[BM25Okapi<br/>in-memory]
+    ENG --> PR[rag.prompts<br/>5 templates]
+    ENG --> LLM[rag.llm.LLM<br/>OpenAI-compatible -> Ollama]
+    ENG --> GOUT[guardrails.output_checks<br/>citation enforcement]
+  end
+  ONT[ontology/ontology.yaml] --> RET
+  ONT --> PR
+  CH --> BM

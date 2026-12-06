@@ -1,0 +1,92 @@
+classDiagram
+  direction LR
+  class Engine {
+    +Index index
+    +Retriever retriever
+    +LLM llm
+    +ConversationMemory memory
+    +AnswerCache cache
+    +DoSGuard dos
+    +InputGuard input_guard
+    +__init__(chunks_path, config_name, embed_model, index_root, llm, cache_path, memory_turns=5, dos, scope_threshold=0.52, llm_rewrite=True)
+    +guard_input(query, session_id, checks, scope_only) (ok, reason, checks)
+    +answer(query, session_id, variant="jinja2", retrieval="hybrid", k=5, rerank=False, use_cache=True, max_tokens=512) dict
+    +naive_baseline(query, unit="page", n=3, max_tokens=512) dict
+  }
+  class Index {
+    +list chunks
+    +dict by_id
+    +collection
+    +BM25Okapi bm25
+    +build(chunks_path, config_name, model_name, index_root, rebuild=False, batch_size=64)$ Index
+    +embed_query(q) ndarray
+    +dense(query, k, where, qvec) list~(id, score)~
+    +sparse(query, k, where) list~(id, score)~
+    +centroid() ndarray
+  }
+  class Retriever {
+    +Index index
+    +dict ontology
+    +retrieve(query, mode="hybrid", k=5, rerank=False, use_routing=True, candidates=20) (hits, route)
+  }
+  class ConversationMemory {
+    +add(session_id, question, answer)
+    +history(session_id) list
+    +clear(session_id)
+    +is_followup(question)$ bool
+    +rewrite(session_id, question, llm) str
+  }
+  class AnswerCache {
+    +key(query, **cfg)$ str
+    +get(query, **cfg) dict
+    +put(query, value, **cfg)
+  }
+  class LLM {
+    +base_url
+    +model
+    +chat(prompt, system, max_tokens=512) (text, tokens)
+  }
+  class DoSGuard {
+    +check(user, query) (ok, reason, detail)
+    +slot() contextmanager~bool~
+  }
+  class InputGuard {
+    +check_scope(text, qvec) (ok, reason, detail)
+  }
+  class prompts {
+    <<module>>
+    +VARIANTS
+    +render(variant, question, chunks, route, ontology, history) str
+    +extract_answer(variant, text) str
+  }
+  class input_checks {
+    <<module>>
+    +detect_injection(text)
+    +detect_pii(text)
+  }
+  class output_checks {
+    <<module>>
+    +check_citations(answer, retrieved)
+    +extract_citations(answer)
+  }
+  class ingest_pipeline {
+    <<module>>
+    +run(input_dir, out, chunking="both", inventory, limit) dict
+  }
+  class llm_setup {
+    <<module>>
+    +ensure_ollama(model="qwen3:8b", timeout=120, pull=True) dict
+  }
+  Engine --> Index
+  Engine --> Retriever
+  Engine --> ConversationMemory
+  Engine --> AnswerCache
+  Engine --> LLM
+  Engine --> DoSGuard
+  Engine --> InputGuard
+  Engine ..> prompts
+  Engine ..> input_checks
+  Engine ..> output_checks
+  Retriever --> Index
+  InputGuard --> Index
+  ingest_pipeline ..> Index : chunks.jsonl

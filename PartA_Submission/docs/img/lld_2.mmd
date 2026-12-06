@@ -1,0 +1,38 @@
+erDiagram
+  INVENTORY ||--o{ CHUNK : "doc_id"
+  CHUNK ||--o| ASSET : "asset_path (image chunks)"
+  INVENTORY {
+    string doc_id PK
+    string file
+    string file_type "pdf | pptx"
+    string publisher
+    string title
+    int year
+    string url "direct download"
+    string licence
+    string doc_type
+    int pages
+    string sha256
+  }
+  CHUNK {
+    string chunk_id PK "sha1(doc_id|page|modality|idx)[:16]"
+    string doc_id FK
+    string source_file
+    string file_type
+    int page "1-based page / slide"
+    string modality "text | table | image"
+    string text "table: markdown + caption; image: OCR + caption"
+    string section "nearest heading / slide title"
+    string doc_type "whitepaper|standard|guide|presentation|report"
+    string topic "keyword-tagged topic or unknown"
+    string publisher
+    int year
+    string sensitivity "public"
+    int token_count "tiktoken cl100k_base"
+    json bbox "region or null"
+    string asset_path "data/assets/<chunk_id>.png or null"
+  }
+  ASSET {
+    string path PK
+    png image
+  }

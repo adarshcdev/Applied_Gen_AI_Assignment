@@ -1,0 +1,54 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant E as Engine.answer
+  participant D as DoSGuard
+  participant G as input_checks / InputGuard
+  participant M as ConversationMemory
+  participant C as AnswerCache
+  participant R as Retriever
+  participant I as Index (Chroma + BM25)
+  participant P as prompts.render
+  participant L as LLM (Ollama)
+  participant O as output_checks
+  U->>E: answer(query, session_id)
+  E->>D: slot() (max 4 concurrent)
+  alt no slot
+    E-->>U: refused "busy"
+  end
+  E->>D: check(session_id, query): length, empty, token bucket
+  E->>G: detect_injection(query), detect_pii(query)
+  alt any input check fails
+    E-->>U: refused (reason, checks, guard_in ms)
+  end
+  E->>M: rewrite(session_id, query, llm)
+  opt history exists and query is a follow-up
+    M->>L: REWRITE_PROMPT (max 96 tokens)
+    L-->>M: standalone question
+  end
+  E->>G: check_scope(standalone): cos(q, centroid) >= 0.52
+  alt out of scope
+    E-->>U: refused "out_of_scope"
+  end
+  E->>C: get(standalone, variant, retrieval, k, rerank, model, index)
+  alt cache hit
+    E->>M: add(turn)
+    E-->>U: cached answer (cached=True)
+  end
+  E->>R: retrieve(standalone, "hybrid", k=5)
+  R->>R: route(): ontology keywords -> topic / doc_type / modality
+  R->>I: dense(q, 20, where) + sparse(q, 20, where)
+  I-->>R: ranked ids
+  R->>R: RRF fuse, backfill unfiltered if < 20, top-5, modality guarantee
+  R-->>E: hits (chunk + score + rank), route
+  E->>P: render(variant, standalone, hits, route, ontology, history)
+  E->>L: chat(prompt, temp 0, seed 42)
+  L-->>E: text, tokens
+  E->>O: check_citations(text, hits)
+  alt no / invalid citation
+    E-->>U: refusal (reason no_citation | invalid_citation | not_covered)
+  else valid
+    E->>M: add(query, text)
+    E->>C: put(standalone, answer, citations, ids, route)
+    E-->>U: answer + citations + timings + tokens
+  end
