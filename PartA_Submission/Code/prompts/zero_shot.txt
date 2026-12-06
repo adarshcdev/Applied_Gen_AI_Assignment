@@ -1,0 +1,7 @@
+Answer the question using only the context below. Cite every claim as [doc_id p.N] using the doc_id and page shown in the context. If the context does not contain the answer, say so.
+
+Context:
+{context}
+
+Question: {question}
+Answer:

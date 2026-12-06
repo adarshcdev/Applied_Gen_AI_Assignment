@@ -1,0 +1,58 @@
+# Domain ontology: cloud architecture, security & compliance knowledge assistant.
+# Used by ingestion (tagging `topic`/`doc_type`) and by the retriever (metadata pre-filter routing).
+# Keywords are matched case-insensitively on word boundaries; multi-word phrases allowed.
+version: 1
+
+doc_type:
+  whitepaper:   [whitepaper, white paper, best practices]
+  standard:     [standard, nist, sp 800, iso 27001, control catalog, benchmark, framework]
+  guide:        [guide, guidance, how to, how do i, how should i, playbook, runbook]
+  presentation: [slide, slides, deck, presentation]
+  report:       [report, survey, findings, threat landscape]
+
+modality:
+  text:  []
+  table: [table, tabulate, matrix, comparison, compare, list of controls, columns]
+  image: [figure, diagram, chart, image, picture, architecture diagram, illustration, graph]
+
+topics:
+  iam:
+    label: Identity and access management
+    keywords: [iam, identity, access management, least privilege, role, roles, policy, policies, permission, permissions, mfa, multi-factor, sso, federation, access key, credentials, rbac, abac, privileged]
+  encryption:
+    label: Encryption and key management
+    keywords: [encryption, encrypt, kms, key management, cmk, tls, ssl, certificate, hsm, cryptographic, at rest, in transit, envelope encryption, key rotation]
+  logging_monitoring:
+    label: Logging, monitoring and detection
+    keywords: [logging, log, logs, monitoring, cloudtrail, cloudwatch, siem, audit trail, alerting, detection, guardduty, telemetry, observability]
+  network_security:
+    label: Network security
+    keywords: [network, vpc, firewall, security group, nacl, subnet, segmentation, waf, ddos, private endpoint, zero trust, ingress, egress, vpn]
+  incident_response:
+    label: Incident response
+    keywords: [incident, incident response, forensics, containment, eradication, recovery plan, breach, playbook, triage]
+  compliance_frameworks:
+    label: Compliance frameworks and controls
+    keywords: [compliance, nist, csf, 800-53, iso 27001, soc 2, pci, pci dss, hipaa, gdpr, fedramp, cis benchmark, control, controls, audit]
+  resilience_dr:
+    label: Resilience and disaster recovery
+    keywords: [resilience, disaster recovery, dr, backup, rto, rpo, failover, availability, multi-region, multi-az, fault tolerance, business continuity]
+  cost:
+    label: Cost optimisation
+    keywords: [cost, pricing, finops, savings, reserved instance, spot, budget, cost optimization, cost optimisation]
+  containers_k8s:
+    label: Containers and Kubernetes
+    keywords: [container, containers, kubernetes, k8s, eks, docker, pod, pods, helm, image scanning, cluster]
+  data_protection:
+    label: Data protection and privacy
+    keywords: [data protection, privacy, pii, dlp, data classification, data loss, masking, tokenization, retention, personal data]
+  governance:
+    label: Cloud governance
+    keywords: [governance, landing zone, organization, organizations, scp, guardrail, guardrails, tagging, account structure, shared responsibility, well-architected]
+  devsecops:
+    label: DevSecOps and secure SDLC
+    keywords: [devsecops, ci/cd, pipeline, sast, dast, sbom, supply chain, secure sdlc, code scanning, infrastructure as code, iac, secrets scanning]
+
+publisher: [AWS, NIST, CISA, NSA, ENISA, CIS, Microsoft, Google, CSA, OWASP, other]
+year: {min: 2010, max: 2026}
+sensitivity: [public, internal, confidential]
