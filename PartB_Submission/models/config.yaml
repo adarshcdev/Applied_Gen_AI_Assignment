@@ -1,0 +1,9 @@
+provider: ollama
+endpoint: http://localhost:11434
+models:
+  - qwen3:8b
+  - deepseek-r1:7b
+  - gpt-oss:20b
+sampling:
+  temperature: 0
+  max_output_tokens: 500

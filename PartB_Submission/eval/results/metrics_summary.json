@@ -1,0 +1,35 @@
+[
+  {
+    "model": "deepseek-r1:7b",
+    "completed": 24,
+    "first_valid": 7,
+    "final_valid": 9,
+    "exact": 5,
+    "p50_s": 12.86,
+    "p95_s": 29.62,
+    "input_tokens": 72239,
+    "output_tokens": 22255
+  },
+  {
+    "model": "qwen3:8b",
+    "completed": 24,
+    "first_valid": 17,
+    "final_valid": 24,
+    "exact": 14,
+    "p50_s": 21.57,
+    "p95_s": 65.8,
+    "input_tokens": 51930,
+    "output_tokens": 22801
+  },
+  {
+    "model": "gpt-oss:20b",
+    "completed": 24,
+    "first_valid": 22,
+    "final_valid": 24,
+    "exact": 18,
+    "p50_s": 15.25,
+    "p95_s": 39.06,
+    "input_tokens": 44604,
+    "output_tokens": 15102
+  }
+]
