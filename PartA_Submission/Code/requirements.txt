@@ -1,0 +1,22 @@
+pymupdf
+python-pptx
+# ingestion (src/ingest)
+rapidocr-onnxruntime>=1.4
+tiktoken>=0.7
+pillow>=10
+numpy
+pytest
+# query path (src/rag, src/guardrails)
+sentence-transformers
+chromadb
+rank_bm25
+openai
+jinja2
+pyyaml
+numpy
+tiktoken
+pytest
+tqdm
+# notebook (preinstalled on Colab)
+pandas
+matplotlib
