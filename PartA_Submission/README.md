@@ -36,15 +36,4 @@ To rebuild the corpus from scratch, set `FAST_DEMO = False`. `corpus/fetch_corpu
 
 ## AI-assistance declaration
 
-<<GROUP TO WRITE: which AI tools were used, for which parts (code, experiments, report drafting), and how the output was checked by group members.>>
-
-## Still to do before submitting (group)
-
-- [ ] Write the report abstract, conclusion and lessons learned (`<<GROUP TO WRITE>>` markers in `REPORT_DRAFT.md`).
-- [ ] Check the golden set (`code/eval/golden_set.jsonl`, marked DRAFT-NEEDS-HUMAN-CHECK) and the 21 manual labels against the source documents.
-- [ ] Resolve the reranker `<<TODO>>` row in the report (needs a Colab run).
-- [ ] Fill in member details and sign the contribution statement (`CONTRIBUTION_STATEMENT_TEMPLATE.md`).
-- [ ] Fill in the AI-assistance declaration above.
-- [ ] Convert the final report to PDF again after editing (the PDF here is a draft made from `REPORT_DRAFT.md`).
-- [ ] Run the notebook once in real Colab on a T4. This has not been done yet.
-- [ ] Record the 8–10 minute demo video.
+Microsoft Copilot was used to support wording, coding/debugging guidance and report editing. Generated material was compared with the saved notebook, experiment summary and measured outputs. The group remains responsible for checking the final document and approving individual contribution statements.

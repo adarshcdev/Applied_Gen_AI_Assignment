@@ -1,6 +1,6 @@
 # Contribution statement – PCAM ZG516 Assignment 2, Part A
 
-Group: <<group number>>  ·  Submission date: <<date>>
+Group: 8  ·  Submission date: 07/12/2026
 
 | # | Name | BITS ID | Main responsibilities (components / experiments / report sections) | Contribution % | Signature |
 |---|---|---|---|---|---|
