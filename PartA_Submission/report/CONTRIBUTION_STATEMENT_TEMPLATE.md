@@ -4,8 +4,8 @@ Group: <<group number>>  ·  Submission date: <<date>>
 
 | # | Name | BITS ID | Main responsibilities (components / experiments / report sections) | Contribution % | Signature |
 |---|---|---|---|---|---|
-| 1 | | | e.g. corpus collection + licensing (corpus/), report §2 | | |
-| 2 | | | e.g. ingestion + OCR (src/ingest), E1, report §3 | | |
+| 1 | Vijaya Kumar Nalla| 2025paml592| e.g. corpus collection + licensing (corpus/), report §2 |20 | Vijay|
+| 2 | Adarsh Chintapatlawar|2025paml597 | e.g. ingestion + OCR (src/ingest), E1, report §3 | 20| Adarsh|
 | 3 | | | e.g. index, retriever, memory (src/rag), E2–E4, report §4 | | |
 | 4 | | | e.g. prompts, guardrails, E5–E9, report §6–9 | | |
 | 5 | | | e.g. notebook, HLD/LLD, demo video, report editing | | |
